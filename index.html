@@ -171,11 +171,6 @@ button{font-family:inherit}
   border:1px solid rgba(255,255,255,.22);box-shadow:inset 0 0 18px rgba(0,0,0,.55);
 }
 .c-art svg{width:100%;height:100%;display:block}
-.stageTag{
-  position:absolute;top:4px;left:4px;z-index:2;font-size:8.5px;font-weight:800;letter-spacing:.12em;
-  padding:2px 6px;border-radius:5px;background:rgba(0,0,0,.6);border:1px solid rgba(255,255,255,.35);color:#fff;
-}
-.stageTag.s1{color:#ffe27a;border-color:#ffe27a;box-shadow:0 0 8px rgba(255,226,122,.5)}
 .c-meta{display:flex;justify-content:space-between;gap:4px;padding:6px 8px 0}
 .chip{font-size:10px;font-weight:700;padding:2px 7px;border-radius:99px;background:rgba(0,0,0,.45);border:1px solid rgba(255,255,255,.2);white-space:nowrap}
 .chip.type{color:var(--accent);border-color:var(--accent)}
@@ -282,31 +277,16 @@ button{font-family:inherit}
 .slot[data-seen="0"] .pocket{cursor:help}
 .pocket.flash{animation:cardFlash .9s ease-out}
 @keyframes cardFlash{0%{transform:scale(1.1);filter:brightness(1.8)}100%{transform:scale(1);filter:none}}
-.pocket.evolved .card{filter:grayscale(.6) brightness(.65)}
 .copies{
   position:absolute;top:-9px;right:-9px;z-index:6;min-width:27px;height:27px;padding:0 6px;border-radius:14px;
   background:#0b0d1b;border:1px solid var(--green);color:var(--green);font-weight:800;font-size:12px;
   display:flex;align-items:center;justify-content:center;box-shadow:0 0 9px rgba(93,255,143,.6);
-}
-.ribbon{
-  position:absolute;left:50%;top:50%;transform:translate(-50%,-50%) rotate(-14deg);z-index:6;white-space:nowrap;
-  background:rgba(10,12,25,.9);border:1px solid var(--purple);color:#d9c3ff;padding:5px 12px;
-  font-weight:800;font-size:12px;letter-spacing:.2em;border-radius:6px;box-shadow:0 0 12px rgba(169,107,255,.6);
 }
 .slotCap{font-size:11px;color:var(--muted);letter-spacing:.06em}
 .slotCap b{color:var(--green)}
 .slot[data-seen="0"] .slotCap b{color:#6e739b}
 .emptyPocket{border:1px dashed rgba(255,255,255,.08);background:rgba(255,255,255,.015)}
 .emptyPocket::after{display:none}
-
-.evoBtn{
-  padding:6px 14px;border-radius:9px;font-weight:800;font-size:12px;letter-spacing:.12em;cursor:pointer;
-  color:#06210f;border:1px solid #b8ffd0;background:linear-gradient(180deg,#8dffb4,#34d870);
-  animation:evoPulseBtn 1.4s ease-in-out infinite;
-}
-.evoBtn:disabled{animation:none;opacity:.35;cursor:not-allowed;filter:grayscale(.6)}
-.evoBtn.big{padding:11px 26px;font-size:14px}
-@keyframes evoPulseBtn{0%,100%{box-shadow:0 0 8px rgba(93,255,143,.5)}50%{box-shadow:0 0 22px rgba(93,255,143,1)}}
 
 .binderNav{display:flex;justify-content:center;align-items:center;gap:18px;margin-top:14px;font-size:13px;color:var(--muted);letter-spacing:.1em}
 .binderNav button{
@@ -316,7 +296,7 @@ button{font-family:inherit}
 .binderNav button:hover:not(:disabled){filter:brightness(1.4)}
 .binderNav button:disabled{opacity:.3;cursor:not-allowed;box-shadow:none}
 
-/* ===== OVERLAYOK (pack, evolúció) ===== */
+/* ===== OVERLAYOK (csomagkibontás) ===== */
 .ov{
   position:fixed;inset:0;z-index:100;display:none;flex-direction:column;align-items:center;justify-content:center;gap:16px;
   background:rgba(4,4,12,.92);backdrop-filter:blur(6px);overflow-y:auto;padding:16px 0;
@@ -370,29 +350,6 @@ button{font-family:inherit}
 .face.back .big{font-size:84px;filter:drop-shadow(0 0 16px #b98cff)}
 .face.back .cap{font-size:12px;letter-spacing:.4em;color:#d9c8ff;font-weight:700}
 
-/* Evolúció animáció */
-.evoStage{position:relative;width:270px;height:384px}
-.evoCard{position:absolute;inset:0}
-.evoCard .card{transform:scale(1.35);transform-origin:0 0}
-.evoCard.hidden{opacity:0;pointer-events:none}
-.evoCard.pulse{animation:evoPulse 2s ease-in forwards}
-@keyframes evoPulse{
-  0%{filter:brightness(1);transform:scale(1)}
-  25%{filter:brightness(1.4) drop-shadow(0 0 20px #fff);transform:scale(1.03)}
-  50%{filter:brightness(2) drop-shadow(0 0 30px #fff);transform:scale(.97)}
-  75%{filter:brightness(3) drop-shadow(0 0 40px #fff);transform:scale(1.06)}
-  100%{filter:brightness(6) drop-shadow(0 0 60px #fff);transform:scale(1.1)}
-}
-.evoCard.appear{animation:evoAppear 1.1s cubic-bezier(.2,.9,.2,1) forwards}
-@keyframes evoAppear{
-  0%{opacity:0;filter:brightness(6);transform:scale(.7) rotate(-6deg)}
-  60%{opacity:1;filter:brightness(1.6);transform:scale(1.08) rotate(1deg)}
-  100%{opacity:1;filter:none;transform:none}
-}
-.evoFlash{position:absolute;inset:-70px;border-radius:50%;background:radial-gradient(circle,#fff 0,rgba(255,255,255,.8) 30%,transparent 70%);opacity:0;pointer-events:none;z-index:5}
-.evoFlash.go{animation:flash 1.2s ease-out}
-@keyframes flash{0%{opacity:0;transform:scale(.4)}35%{opacity:1;transform:scale(1.2)}100%{opacity:0;transform:scale(1.7)}}
-
 /* ===== MODAL ===== */
 .modal{position:fixed;inset:0;z-index:150;display:none;align-items:center;justify-content:center;padding:16px;background:rgba(4,4,12,.86);backdrop-filter:blur(6px);overflow-y:auto}
 .modal.show{display:flex;animation:fadeIn .25s}
@@ -432,14 +389,6 @@ button{font-family:inherit}
 .stat b.g{color:var(--green);text-shadow:0 0 8px rgba(93,255,143,.5)}
 .mSec{border:1px solid #23284d;border-radius:12px;padding:10px 12px;background:rgba(255,255,255,.02)}
 .mSec h4{font-size:11px;letter-spacing:.25em;text-transform:uppercase;color:var(--purple);margin-bottom:8px}
-.chain{display:flex;align-items:center;gap:8px;margin-bottom:10px;flex-wrap:wrap}
-.node{flex:1;min-width:110px;padding:6px 8px;border-radius:9px;background:#0c0e20;border:1px solid #2a2f5c;font-weight:700;font-size:13px}
-.node small{display:block;font-weight:600;font-size:10px;color:var(--muted);letter-spacing:.06em}
-.node.cur{border-color:var(--green);box-shadow:0 0 10px rgba(93,255,143,.35)}
-.arrowE{color:var(--green);font-size:18px}
-.pips{display:flex;align-items:center;gap:6px;margin-bottom:10px;font-size:12px;color:var(--muted)}
-.pip{width:22px;height:10px;border-radius:5px;background:#1a1d3a;border:1px solid #2f3466}
-.pip.on{background:linear-gradient(90deg,var(--green),#2bd68a);border-color:var(--green);box-shadow:0 0 8px rgba(93,255,143,.6)}
 .mHint{font-size:12px;color:var(--muted);margin-top:8px}
 .mFact{
   margin-top:18px;padding:14px 18px;border-radius:14px;
@@ -534,7 +483,6 @@ button{font-family:inherit}
 }
 .binderNav select:focus{outline:none;border-color:var(--blue)}
 .slotNum{white-space:nowrap}
-.slot .evoBtn{margin-top:-2px}
 
 /* Csomagkibontás: összegzés */
 .btnGhost{
@@ -589,12 +537,61 @@ button{font-family:inherit}
 .sellBtnS:hover{background:rgba(255,226,122,.2);color:#fff}
 .dupCap{color:#ffe27a}
 .c-art .realImg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:1}
-.c-art .stageTag{z-index:3}
 .card.locked .c-art .realImg{filter:brightness(0) opacity(.75)}
 .card.locked .c-art::after{z-index:2}
+
+/* v3.2: témás kártyahátlap */
+.face.back{
+  --pc1:#9b6cff;--pc2:#0b3a44;overflow:hidden;
+  border:3px solid color-mix(in srgb,var(--pc1) 65%,#fff);
+  background:
+    radial-gradient(circle at 50% 46%,color-mix(in srgb,var(--pc1) 60%,transparent),transparent 62%),
+    repeating-linear-gradient(45deg,rgba(255,255,255,.05) 0 8px,transparent 8px 18px),
+    linear-gradient(160deg,var(--pc1),var(--pc2) 72%);
+  box-shadow:0 0 44px color-mix(in srgb,var(--pc1) 75%,transparent),inset 0 0 40px rgba(0,0,0,.55);
+}
+.face.back::after{content:"";position:absolute;inset:9px;border-radius:13px;border:1px solid rgba(255,255,255,.35);pointer-events:none}
+.face.back .bpat{position:absolute;inset:-30px;font-size:25px;line-height:2.05;letter-spacing:9px;opacity:.15;transform:rotate(-14deg);word-break:break-all;text-align:center;overflow:hidden;pointer-events:none}
+.face.back .big{position:relative;z-index:1;font-size:92px;filter:drop-shadow(0 0 18px rgba(255,255,255,.55))}
+.face.back .cap{position:relative;z-index:1;font-size:13px;letter-spacing:.22em;text-transform:uppercase;text-align:center;padding:0 14px;color:#fff;text-shadow:0 0 12px rgba(0,0,0,.8)}
+.face.back .cap2{position:absolute;bottom:16px;left:0;right:0;text-align:center;font-size:9px;letter-spacing:.3em;color:rgba(255,255,255,.7);z-index:1}
+.imgCredit{margin-top:10px;font-size:11px;color:var(--muted)}
+.imgCredit a{color:var(--blue)}
 </style>
 </head>
 <body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+<defs>
+  <!-- fény-árnyék + textúra + külső fény a lény alakján -->
+  <filter id="rlBody" filterUnits="userSpaceOnUse" x="-12" y="-12" width="124" height="124" color-interpolation-filters="sRGB">
+    <feGaussianBlur in="SourceAlpha" stdDeviation="1.7" result="h"/>
+    <feTurbulence type="fractalNoise" baseFrequency="1.15" numOctaves="2" seed="7" result="n"/>
+    <feColorMatrix in="n" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  1 0 0 0 0" result="na"/>
+    <feComposite in="h" in2="na" operator="arithmetic" k1="0" k2=".8" k3=".2" k4="0" result="bump"/>
+    <feDiffuseLighting in="bump" surfaceScale="3.4" diffuseConstant="1.3" lighting-color="#ffffff" result="dif"><feDistantLight azimuth="232" elevation="52"/></feDiffuseLighting>
+    <feBlend in="SourceGraphic" in2="dif" mode="multiply" result="sh"/>
+    <feSpecularLighting in="bump" surfaceScale="3.4" specularConstant=".5" specularExponent="26" lighting-color="#eaf4ff" result="sp"><feDistantLight azimuth="232" elevation="48"/></feSpecularLighting>
+    <feComposite in="sp" in2="SourceAlpha" operator="in" result="spc"/>
+    <feComposite in="sh" in2="spc" operator="arithmetic" k1="0" k2="1" k3=".7" k4="0" result="lit"/>
+    <feComposite in="lit" in2="SourceAlpha" operator="in" result="body"/>
+    <feGaussianBlur in="SourceAlpha" stdDeviation="2.6" result="gb"/>
+    <feFlood flood-color="currentColor" flood-opacity=".42" result="gf"/>
+    <feComposite in="gf" in2="gb" operator="in" result="glow"/>
+    <feMerge><feMergeNode in="glow"/><feMergeNode in="body"/></feMerge>
+  </filter>
+  <!-- csak az éleket puhítja (mélységélesség a háttéren) -->
+  <filter id="rlSoft" filterUnits="userSpaceOnUse" x="-5" y="-5" width="110" height="110"><feGaussianBlur stdDeviation=".55"/></filter>
+  <filter id="rlBlur" filterUnits="userSpaceOnUse" x="-10" y="-10" width="120" height="120"><feGaussianBlur stdDeviation="2.2"/></filter>
+  <!-- filmszemcse -->
+  <filter id="rlGrain" filterUnits="userSpaceOnUse" x="0" y="0" width="100" height="100" color-interpolation-filters="sRGB">
+    <feTurbulence type="fractalNoise" baseFrequency="1.6" numOctaves="1" seed="4"/>
+    <feColorMatrix type="saturate" values="0"/>
+  </filter>
+  <radialGradient id="rlVig" cx="50%" cy="46%" r="74%"><stop offset=".52" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".62"/></radialGradient>
+  <linearGradient id="rlMist" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#dfe8ff" stop-opacity="0"/><stop offset="1" stop-color="#dfe8ff" stop-opacity=".34"/></linearGradient>
+  <radialGradient id="rlMoon"><stop offset="0" stop-color="#f2f6ff" stop-opacity=".55"/><stop offset=".45" stop-color="#cfe0ff" stop-opacity=".16"/><stop offset="1" stop-color="#cfe0ff" stop-opacity="0"/></radialGradient>
+  <linearGradient id="rlTop" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".10"/><stop offset=".4" stop-color="#fff" stop-opacity="0"/></linearGradient>
+</defs></svg>
 <div class="layout">
   <!-- BAL OLDAL -->
   <aside class="side">
@@ -623,7 +620,7 @@ button{font-family:inherit}
         <span><i class="dot ultra"></i>Ultra Rare 12%</span>
         <span><i class="dot secret"></i>Secret Rare 3%</span>
       </div>
-      <div class="evoNote">Minden csomagnak <b>saját kártyakészlete</b> van: két külön csomagból sosem húzhatsz ugyanolyan lényt. Minden csomagban garantált egy <b>Rare+</b> találat. A lény <b>egyszer termel</b>; a <b>duplikátumokat eladhatod</b> RP-ért (💰 az albumnál). <b>⚡ Evolúció:</b> az alapkártyából <b>3 példány</b> kell az EVOLVE gombhoz.</div>
+      <div class="evoNote">Minden csomagnak <b>saját kártyakészlete</b> van: két külön csomagból sosem húzhatsz ugyanolyan lényt. Minden csomagban garantált egy <b>Rare+</b> találat. A lény <b>egyszer termel</b>; a <b>duplikátumokat eladhatod</b> RP-ért (💰 az albumnál).</div>
     </div>
 
     <div class="panel tools">
@@ -660,7 +657,7 @@ button{font-family:inherit}
   <div class="tapHint" id="tapHint">Koppints a kártyára!</div>
   <div class="stage" id="stage">
     <div class="flipper" id="flipper">
-      <div class="face back"><div class="big">👁️</div><div class="cap">CRYPTID</div></div>
+      <div class="face back" id="backFace"><div class="bpat" id="backPat"></div><div class="big" id="backIcon">👁️</div><div class="cap" id="backCap">CRYPTID</div><div class="cap2">CRYPTID EXPLORER TCG</div></div>
       <div class="face front" id="frontFace"></div>
     </div>
   </div>
@@ -673,20 +670,6 @@ button{font-family:inherit}
     <button id="nextBtn" class="btnGreen" type="button" disabled>Következő ▶</button>
     <button id="closeBtn" class="btnGreen" type="button" style="display:none">Tovább</button>
   </div>
-</div>
-
-<!-- Evolúció -->
-<div id="evoOv" class="ov">
-  <div class="aura"></div>
-  <div class="ovTitle" id="evoTitle"></div>
-  <div class="evoStage">
-    <div class="evoCard" id="evoOld"></div>
-    <div class="evoCard hidden" id="evoNew"></div>
-    <div class="evoFlash" id="evoFlash"></div>
-  </div>
-  <div class="resultText" id="evoResult"></div>
-  <div class="resultSub" id="evoSub"></div>
-  <div class="btnRow"><button id="evoClose" class="btnGreen" type="button" disabled>Tovább</button></div>
 </div>
 
 <!-- Kártya részletek (pop-up) -->
@@ -709,13 +692,12 @@ button{font-family:inherit}
 const CUSTOM_SVG = {"bigfoot": "<svg viewBox=\"0 0 100 100\" preserveAspectRatio=\"xMidYMid slice\">\n        <circle cx=\"80\" cy=\"18\" r=\"9\" fill=\"#e8ffe9\" opacity=\".85\"/>\n        <polygon points=\"-4,100 12,38 28,100\" fill=\"#08301a\"/>\n        <polygon points=\"2,100 20,50 38,100\" fill=\"#0b4426\"/>\n        <polygon points=\"68,100 86,36 104,100\" fill=\"#08301a\"/>\n        <polygon points=\"78,100 92,52 108,100\" fill=\"#0b4426\"/>\n        <ellipse cx=\"30\" cy=\"62\" rx=\"6\" ry=\"19\" fill=\"#2c1e12\" transform=\"rotate(14 30 62)\"/>\n        <ellipse cx=\"70\" cy=\"62\" rx=\"6\" ry=\"19\" fill=\"#2c1e12\" transform=\"rotate(-14 70 62)\"/>\n        <ellipse cx=\"50\" cy=\"70\" rx=\"21\" ry=\"28\" fill=\"#3b2a1a\"/>\n        <circle cx=\"50\" cy=\"38\" r=\"13\" fill=\"#4a3522\"/>\n        <ellipse cx=\"50\" cy=\"42\" rx=\"7\" ry=\"6\" fill=\"#6b4d33\"/>\n        <circle cx=\"44.5\" cy=\"36\" r=\"2.4\" fill=\"#7dff6b\"/>\n        <circle cx=\"55.5\" cy=\"36\" r=\"2.4\" fill=\"#7dff6b\"/>\n        <rect x=\"38\" y=\"92\" width=\"10\" height=\"10\" rx=\"4\" fill=\"#2c1e12\"/>\n        <rect x=\"52\" y=\"92\" width=\"10\" height=\"10\" rx=\"4\" fill=\"#2c1e12\"/>\n      </svg>", "mothman": "<svg viewBox=\"0 0 100 100\" preserveAspectRatio=\"xMidYMid slice\">\n        <circle cx=\"50\" cy=\"40\" r=\"26\" fill=\"#cfe6ff\" opacity=\".18\"/>\n        <circle cx=\"50\" cy=\"40\" r=\"17\" fill=\"#e9f3ff\" opacity=\".35\"/>\n        <circle cx=\"12\" cy=\"14\" r=\"1.2\" fill=\"#fff\"/><circle cx=\"88\" cy=\"22\" r=\"1.4\" fill=\"#fff\"/>\n        <circle cx=\"24\" cy=\"80\" r=\"1\" fill=\"#fff\"/><circle cx=\"82\" cy=\"78\" r=\"1.2\" fill=\"#fff\"/>\n        <path d=\"M50 46 L4 14 L14 52 L6 74 L38 66 Z\" fill=\"#1c2750\" stroke=\"#6fb2ff\" stroke-width=\"1\"/>\n        <path d=\"M50 46 L96 14 L86 52 L94 74 L62 66 Z\" fill=\"#1c2750\" stroke=\"#6fb2ff\" stroke-width=\"1\"/>\n        <path d=\"M50 48 L20 30 M50 52 L14 52 M50 56 L26 66\" stroke=\"#4a78c8\" stroke-width=\".8\" fill=\"none\"/>\n        <path d=\"M50 48 L80 30 M50 52 L86 52 M50 56 L74 66\" stroke=\"#4a78c8\" stroke-width=\".8\" fill=\"none\"/>\n        <ellipse cx=\"50\" cy=\"62\" rx=\"9\" ry=\"22\" fill=\"#10152e\"/>\n        <circle cx=\"50\" cy=\"38\" r=\"9\" fill=\"#10152e\"/>\n        <circle cx=\"45\" cy=\"38\" r=\"4\" fill=\"#ff3b3b\"/>\n        <circle cx=\"55\" cy=\"38\" r=\"4\" fill=\"#ff3b3b\"/>\n        <circle cx=\"45\" cy=\"38\" r=\"7\" fill=\"#ff3b3b\" opacity=\".25\"/>\n        <circle cx=\"55\" cy=\"38\" r=\"7\" fill=\"#ff3b3b\" opacity=\".25\"/>\n      </svg>", "nessie": "<svg viewBox=\"0 0 100 100\" preserveAspectRatio=\"xMidYMid slice\">\n        <circle cx=\"22\" cy=\"20\" r=\"9\" fill=\"#e6fffb\" opacity=\".8\"/>\n        <path d=\"M0 62 Q25 52 50 62 T100 62 V100 H0Z\" fill=\"#0a4a55\" opacity=\".6\"/>\n        <path d=\"M30 80 C26 52 40 28 60 34\" stroke=\"#2f8f7a\" stroke-width=\"10\" fill=\"none\" stroke-linecap=\"round\"/>\n        <ellipse cx=\"66\" cy=\"34\" rx=\"9\" ry=\"6\" fill=\"#3aa68e\" transform=\"rotate(12 66 34)\"/>\n        <circle cx=\"69\" cy=\"32\" r=\"1.8\" fill=\"#fff\"/><circle cx=\"69.4\" cy=\"32\" r=\".9\" fill=\"#021\"/>\n        <circle cx=\"72\" cy=\"80\" r=\"11\" fill=\"#2f8f7a\"/>\n        <circle cx=\"88\" cy=\"82\" r=\"8\" fill=\"#2f8f7a\"/>\n        <path d=\"M0 76 Q12 68 25 76 T50 76 T75 76 T100 76 V100 H0Z\" fill=\"#0d7d86\" opacity=\".9\"/>\n        <path d=\"M0 88 Q12 81 25 88 T50 88 T75 88 T100 88 V100 H0Z\" fill=\"#095a64\"/>\n        <path d=\"M10 70 q4 -3 8 0 M60 72 q4 -3 8 0\" stroke=\"#aaf6ee\" stroke-width=\"1\" fill=\"none\" opacity=\".7\"/>\n      </svg>", "chupacabra": "<svg viewBox=\"0 0 100 100\" preserveAspectRatio=\"xMidYMid slice\">\n        <circle cx=\"50\" cy=\"52\" r=\"34\" fill=\"#d9a6ff\" opacity=\".14\"/>\n        <circle cx=\"50\" cy=\"52\" r=\"22\" fill=\"#d9a6ff\" opacity=\".12\"/>\n        <polygon points=\"26,52 31,34 36,50\" fill=\"#ff5ad8\"/>\n        <polygon points=\"36,48 42,28 48,47\" fill=\"#ff5ad8\"/>\n        <polygon points=\"47,47 54,27 60,48\" fill=\"#ff5ad8\"/>\n        <polygon points=\"58,48 65,31 70,52\" fill=\"#ff5ad8\"/>\n        <ellipse cx=\"48\" cy=\"62\" rx=\"28\" ry=\"15\" fill=\"#2a1250\"/>\n        <rect x=\"26\" y=\"68\" width=\"6\" height=\"22\" rx=\"3\" fill=\"#2a1250\"/>\n        <rect x=\"38\" y=\"70\" width=\"6\" height=\"22\" rx=\"3\" fill=\"#2a1250\"/>\n        <rect x=\"58\" y=\"70\" width=\"6\" height=\"22\" rx=\"3\" fill=\"#2a1250\"/>\n        <rect x=\"68\" y=\"68\" width=\"6\" height=\"22\" rx=\"3\" fill=\"#2a1250\"/>\n        <path d=\"M22 60 Q8 56 6 70\" stroke=\"#2a1250\" stroke-width=\"4\" fill=\"none\" stroke-linecap=\"round\"/>\n        <polygon points=\"68,50 90,62 70,74\" fill=\"#3a1a6e\"/>\n        <polygon points=\"86,62 82,67 79,63\" fill=\"#fff\"/>\n        <circle cx=\"75\" cy=\"58\" r=\"3\" fill=\"#ffe84a\"/>\n        <circle cx=\"75\" cy=\"58\" r=\"6\" fill=\"#ffe84a\" opacity=\".3\"/>\n        <path d=\"M30 56 q6 -4 12 0\" stroke=\"#7a3fd1\" stroke-width=\"1\" fill=\"none\"/>\n      </svg>", "hanyistok": "<svg viewBox=\"0 0 100 100\" preserveAspectRatio=\"xMidYMid slice\">\n        <circle cx=\"78\" cy=\"18\" r=\"9\" fill=\"#e6fff1\" opacity=\".85\"/>\n        <path d=\"M10 72 L12 32 M18 72 L16 40 M86 72 L88 36 M93 72 L91 44\" stroke=\"#2f6b3c\" stroke-width=\"2\" stroke-linecap=\"round\"/>\n        <ellipse cx=\"12\" cy=\"30\" rx=\"2.2\" ry=\"6\" fill=\"#6b4a26\"/>\n        <ellipse cx=\"16\" cy=\"38\" rx=\"2.2\" ry=\"6\" fill=\"#6b4a26\"/>\n        <ellipse cx=\"88\" cy=\"34\" rx=\"2.2\" ry=\"6\" fill=\"#6b4a26\"/>\n        <ellipse cx=\"91\" cy=\"42\" rx=\"2.2\" ry=\"6\" fill=\"#6b4a26\"/>\n        <circle cx=\"50\" cy=\"54\" r=\"14\" fill=\"#7fb89a\"/>\n        <path d=\"M36 50 Q50 30 64 50 Q56 43 50 46 Q44 43 36 50Z\" fill=\"#2f5a3a\"/>\n        <path d=\"M40 42 L36 30 M50 38 L50 26 M60 42 L64 30\" stroke=\"#3f8a4d\" stroke-width=\"2\" stroke-linecap=\"round\"/>\n        <circle cx=\"44.5\" cy=\"55\" r=\"2.6\" fill=\"#0b1f18\"/><circle cx=\"55.5\" cy=\"55\" r=\"2.6\" fill=\"#0b1f18\"/>\n        <circle cx=\"45.2\" cy=\"54.2\" r=\".8\" fill=\"#fff\"/><circle cx=\"56.2\" cy=\"54.2\" r=\".8\" fill=\"#fff\"/>\n        <path d=\"M45 61 Q50 65 55 61\" stroke=\"#0b1f18\" stroke-width=\"1.4\" fill=\"none\" stroke-linecap=\"round\"/>\n        <path d=\"M0 64 Q12 58 25 64 T50 64 T75 64 T100 64 V100 H0Z\" fill=\"#0f5a52\" opacity=\".88\"/>\n        <path d=\"M0 82 Q12 76 25 82 T50 82 T75 82 T100 82 V100 H0Z\" fill=\"#0a3f42\"/>\n        <ellipse cx=\"22\" cy=\"72\" rx=\"9\" ry=\"3\" fill=\"#2f8a4a\"/>\n        <circle cx=\"68\" cy=\"74\" r=\"2.4\" fill=\"none\" stroke=\"#aaf\" stroke-width=\".8\"/>\n        <circle cx=\"73\" cy=\"69\" r=\"1.6\" fill=\"none\" stroke=\"#aaf\" stroke-width=\".8\"/>\n        <circle cx=\"34\" cy=\"80\" r=\"1.8\" fill=\"none\" stroke=\"#aaf\" stroke-width=\".8\"/>\n      </svg>", "fanyuvokolyok": "<svg viewBox=\"0 0 100 100\" preserveAspectRatio=\"xMidYMid slice\">\n        <circle cx=\"20\" cy=\"18\" r=\"8\" fill=\"#eaffd9\" opacity=\".8\"/>\n        <polygon points=\"-4,100 10,45 24,100\" fill=\"#08301a\"/>\n        <ellipse cx=\"76\" cy=\"16\" rx=\"24\" ry=\"14\" fill=\"#0c4a28\"/>\n        <rect x=\"68\" y=\"20\" width=\"14\" height=\"80\" fill=\"#4a3320\"/>\n        <path d=\"M70 40 l8 4 M70 48 l9 3 M71 56 l7 4\" stroke=\"#e9c58a\" stroke-width=\"1.4\" stroke-linecap=\"round\"/>\n        <rect x=\"38\" y=\"84\" width=\"6\" height=\"14\" rx=\"3\" fill=\"#4b3a22\"/>\n        <rect x=\"50\" y=\"84\" width=\"6\" height=\"14\" rx=\"3\" fill=\"#4b3a22\"/>\n        <ellipse cx=\"46\" cy=\"72\" rx=\"15\" ry=\"18\" fill=\"#4b3a22\"/>\n        <path d=\"M58 64 Q64 58 70 52\" stroke=\"#4b3a22\" stroke-width=\"4\" fill=\"none\" stroke-linecap=\"round\"/>\n        <path d=\"M70 52 l3 -4 M70 52 l5 -1 M70 52 l4 3\" stroke=\"#e9c58a\" stroke-width=\"1.4\" stroke-linecap=\"round\"/>\n        <circle cx=\"46\" cy=\"48\" r=\"11\" fill=\"#5a4629\"/>\n        <polygon points=\"37,40 35,31 43,37\" fill=\"#5a4629\"/>\n        <polygon points=\"55,40 57,31 49,37\" fill=\"#5a4629\"/>\n        <circle cx=\"42\" cy=\"48\" r=\"3.4\" fill=\"#d9ff5a\"/><circle cx=\"51\" cy=\"48\" r=\"3.4\" fill=\"#d9ff5a\"/>\n        <circle cx=\"42.6\" cy=\"48\" r=\"1.4\" fill=\"#10200a\"/><circle cx=\"51.6\" cy=\"48\" r=\"1.4\" fill=\"#10200a\"/>\n        <path d=\"M43 54 Q46.5 57 50 54\" stroke=\"#1d1308\" stroke-width=\"1.2\" fill=\"none\" stroke-linecap=\"round\"/>\n      </svg>", "fanyuvo": "<svg viewBox=\"0 0 100 100\" preserveAspectRatio=\"xMidYMid slice\">\n        <polygon points=\"0,70 18,40 34,62 52,32 72,64 88,44 100,66 100,100 0,100\" fill=\"#0a2a1c\" opacity=\".9\"/>\n        <circle cx=\"82\" cy=\"16\" r=\"8\" fill=\"#eaffd9\" opacity=\".8\"/>\n        <rect x=\"2\" y=\"30\" width=\"10\" height=\"70\" fill=\"#3b2a18\"/>\n        <rect x=\"88\" y=\"24\" width=\"10\" height=\"76\" fill=\"#3b2a18\"/>\n        <path d=\"M4 48 l3 3 M4 60 l3 2 M92 44 l3 3 M92 58 l3 2\" stroke=\"#e9c58a\" stroke-width=\"1.2\"/>\n        <ellipse cx=\"50\" cy=\"66\" rx=\"12\" ry=\"30\" fill=\"#2e2416\"/>\n        <path d=\"M44 50 L56 52 M43 62 L57 64 M44 74 L56 76\" stroke=\"#4a3a24\" stroke-width=\"1.2\"/>\n        <path d=\"M40 46 Q22 60 20 88\" stroke=\"#2e2416\" stroke-width=\"5\" fill=\"none\" stroke-linecap=\"round\"/>\n        <path d=\"M60 46 Q78 60 80 88\" stroke=\"#2e2416\" stroke-width=\"5\" fill=\"none\" stroke-linecap=\"round\"/>\n        <path d=\"M20 88 l-5 8 M20 88 l1 9 M20 88 l6 7 M80 88 l5 8 M80 88 l-1 9 M80 88 l-6 7\" stroke=\"#e9c58a\" stroke-width=\"1.8\" stroke-linecap=\"round\"/>\n        <ellipse cx=\"50\" cy=\"30\" rx=\"9\" ry=\"11\" fill=\"#3d3020\"/>\n        <path d=\"M43 22 L37 10 L32 12 M37 10 L39 4 M57 22 L63 10 L68 12 M63 10 L61 4\" stroke=\"#7a5a30\" stroke-width=\"2\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/>\n        <circle cx=\"46\" cy=\"29\" r=\"2.8\" fill=\"#ffb347\"/><circle cx=\"54\" cy=\"29\" r=\"2.8\" fill=\"#ffb347\"/>\n        <circle cx=\"46\" cy=\"29\" r=\"5.5\" fill=\"#ffb347\" opacity=\".25\"/><circle cx=\"54\" cy=\"29\" r=\"5.5\" fill=\"#ffb347\" opacity=\".25\"/>\n        <rect x=\"26\" y=\"52\" width=\"3\" height=\"5\" fill=\"#8a6a3a\" transform=\"rotate(25 26 52)\"/>\n        <rect x=\"72\" y=\"58\" width=\"3\" height=\"5\" fill=\"#8a6a3a\" transform=\"rotate(-30 72 58)\"/>\n        <rect x=\"30\" y=\"72\" width=\"2.4\" height=\"4\" fill=\"#8a6a3a\" transform=\"rotate(50 30 72)\"/>\n      </svg>"};
 
 /* ================= KONSTANSOK ================= */
-const EVO_COST = 3;
-
 /* ===== BEÁLLÍTÁSOK – itt hangolhatod az egyensúlyt ===== */
 const CLICK_RP = 1;                                   // RP egy kattintásra
 const SELL_MULT = {common:.25, rare:.6, ultra:1.5, secret:4};   // eladási ár = egy lap csomagbeli ára × szorzó
 const IMG_DIR = '';      // pl. 'img/' → minden kártya megpróbálja betölteni: img/<kártya-id>.jpg
-const IMAGE_MAP = {};    // vagy egyenként: {nessie:'kepek/nessie.png', bigfoot:'https://…/kep.jpg'}
+const IMAGE_MAP = {};    // vagy egyenként: {nessie:'kepek/nessie.png'} – szabad licencű képnél forrásmegjelöléssel:
+                         // {nessie:{src:'img/nessie.jpg', credit:'Szerző neve', license:'CC BY-SA 4.0', link:'https://commons.wikimedia.org/wiki/File:…'}}
 const SAVE_KEY = 'cryptidExplorerTCG_v3';
 const OLD_KEYS = ['cryptidExplorerTCG_v2', 'cryptidExplorerTCG_v1'];
 
@@ -750,6 +732,11 @@ const PACKS = [
   {id:'anomaly', name:'Anomália Dosszié',  icon:'🛸',  price:1000, count:6, guarantee:'ultra',c1:'#f0742e', c2:'#2a0f3a', desc:'Megmagyarázhatatlan jelenségek – garantált Ultra Rare+!'},
   {id:'cosmic',  name:'Lovecraft Rémei',   icon:'🐙',  price:1250, count:6, guarantee:'ultra',c1:'#2fbf8a', c2:'#14052b', desc:'Kozmikus iszonyat a mélyből és a csillagok közül – garantált Ultra Rare+!'}
 ];
+const PACK_PAT = {   // a kártyahátlap mintázata
+  hungary:['🇭🇺','🌾','🐎','⭐'], forest:['🌲','🍄','🐾','🌿'], ghost:['👻','🕯️','💀','🌫️'],
+  urban:['🏙️','🔦','🕸️','📞'], sea:['🌊','🐙','⚓','🐚'], myth:['🐉','⚡','🏛️','🔱'],
+  anomaly:['🛸','👽','✨','📡'], cosmic:['🐙','👁️','🌌','☄️']
+};
 const PACK_BY_ID = Object.fromEntries(PACKS.map(p => [p.id, p]));
 
 /* ================= SEGÉDEK ================= */
@@ -782,9 +769,7 @@ function addPack(packId, rows){
     const cleanSub = sub.startsWith(orig + ' • ') ? sub.slice(orig.length + 3) : sub;   // ne ismételjük az eredeti nevet
     DB.push({
       id, name, orig, sub: cleanSub, type, rarity, art, fact, pack: packId,
-      rps: ex.rps != null ? ex.rps : tbl[hash(name) % tbl.length],
-      evolvesTo: ex.evolvesTo || null,
-      evoOnly: !!ex.evoOnly
+      rps: ex.rps != null ? ex.rps : tbl[hash(name) % tbl.length]
     });
   });
 }
@@ -808,7 +793,7 @@ const ORIG = {
   'Mongol Halálféreg':'Mongolian Death Worm', 'Fekete Ruhás Férfiak':'Men in Black',
   'Woolpit Zöld Gyerekei':'Green Children of Woolpit', 'Utahi Monolit':'Utah Monolith', 'Tunguszka-esemény':'Tunguska Event',
   'Bermuda-háromszög':'Bermuda Triangle', 'Voynich-kézirat':'Voynich Manuscript',
-  'Lidércfény':"Will-o'-the-Wisp", 'Mumus':'Boogeyman',
+  'Mumus':'Boogeyman',
   // Lovecraft
   'Mélységi Lény':'Deep One', 'Hullaevő':'Ghoul', 'Barna Jenkin':'Brown Jenkin', 'Éji Szörny':'Night-gaunt',
   'Yuggothi Gomba':'Mi-Go', 'Ősöreg':'Elder Thing', 'Yith Nagy Faja':'Great Race of Yith', 'Csillagvámpír':'Star Vampire',
@@ -821,14 +806,10 @@ const ORIG = {
 addPack('hungary', [
   ['Hany Istók', 'Hanság lápi gyermeke', 'water', 'C', 'hum',
    'A Hanság mocsaraiban nevelkedett lápi gyermek, aki tökéletesen tudott úszni és lélegezni a víz alatt.', {id:'hanyistok', rps:0.1}],
-  ['Fanyüvő Kölyök', 'A Fanyűvő alapformája', 'forest', 'C', 'beast',
-   'A Fanyűvő alapformája. Még csak a csemetéket rágcsálja, de a fák már most idegesen figyelik.', {id:'fanyuvokolyok', rps:0.1, evolvesTo:'fanyuvo'}],
-  ['Lidércfény', 'Magyar népi hiedelem', 'ghost', 'C', 'wisp',
-   'A mocsarak apró lángja, amely a hiedelem szerint a vándorokat csalogatja a mélybe. Azóta mindenki inkább a térképet követi.', {id:'lidercfeny', rps:0.05, evolvesTo:'liderc'}],
   ['Mumus', 'Közös gyerekijesztő', 'ghost', 'C', 'hood',
    'Az ágy alatt lakik, a szekrényben alszik. Ősi, bevált védekezés ellene: a takarót a fejre húzni.'],
-  ['Vízi Ember', 'Folyók mélyének lakója', 'water', 'C', 'hum',
-   'A néphit szerint zöld bőrű lény a folyók fenekén, aki a lelkeket edények alatt tartja. A vízdíjat viszont nem ő szedi.'],
+  ['Táltos', 'Magyar sámán a néphitben', 'mystic', 'R', 'hood',
+   'A néphit szerint fogakkal vagy hat ujjal született, és éjjel bika alakban verekedett a szomszéd falu táltosával a termésért.'],
   ['Hortobágyi Délibáb', 'Alföldi jelenség', 'anomaly', 'C', 'wisp',
    'A forró puszta felett lebegő tükörkép: a távoli kút néha a levegőben lóg. Nem szellem, csak a hőség hajlítja a fényt.'],
   ['Garabonciás', 'Vándor varázsló diák', 'mystic', 'R', 'hood',
@@ -847,11 +828,10 @@ addPack('hungary', [
    'Emese álmában jelent meg, Álmos fejedelem anyja előtt, és a magyarok ősi jelképe lett. Repülni tud, GPS nélkül is.'],
   ['Égigérő Fa', 'A világ tengelye', 'forest', 'S', 'tree',
    'A magyar mesék fája, amely a felhők fölé nő, ágain a Nap és a Hold lakik. A legmagasabb kutatótorony a Földön.'],
-  /* csak evolúcióval szerezhető */
   ['Mátranováki Fanyűvő', 'Magyar kriptid', 'forest', 'R', 'beast',
-   'A Mátrában észlelt, fura testalkatú lény, aki állítólag fák kérgét kaparássza éjszaka.', {id:'fanyuvo', rps:1.5, evoOnly:true}],
+   'A Mátrában észlelt, fura testalkatú lény, aki állítólag fák kérgét kaparássza éjszaka.', {id:'fanyuvo'}],
   ['Lidérc', 'Magyar népi hiedelem', 'ghost', 'R', 'ghost',
-   'A lidércfény kifejlett alakja: a hiedelem szerint a ház kéményén át jár be, és kincset hoz – ha meg tudod tartani. Ritkán sikerül.', {id:'liderc', rps:1.5, evoOnly:true}]
+   'A lidérc a hiedelem szerint a ház kéményén át jár be, és kincset hoz – ha meg tudod tartani. Ritkán sikerül.', {id:'liderc'}]
 ]);
 
 addPack('forest', [
@@ -1105,6 +1085,119 @@ addPack('cosmic', [
    'Az Ezer Fiatal anyja. Az anyák napi köszöntéshez vele több időt kell előre szánni.', {id:'shub_niggurath'}]
 ]);
 
+/* ===== Új lények a meglévő csomagokba (1. rész) ===== */
+Object.assign(ORIG, {'Vad Hajsza':'Wild Hunt', 'Kecskeember':'Goatman'});
+
+addPack('hungary', [
+  ['Kuvik', 'Halálmadár a néphitben', 'sky', 'C', 'bird',
+   'A néphit szerint kuvikszó halált jósol. Maga a kuvik csak egy kis bagoly, akinek éppen vacsoraidő van.'],
+  ['Házi Manó', 'Ház őrző kobold', 'earth', 'C', 'hum',
+   'A mesék kis, szakállas házi szelleme. Ha jóban vagy vele, megvédi a házat, és reggelire megissza a tejet.'],
+  ['Balatoni Szörny', 'Tavi legenda', 'water', 'R', 'serp',
+   'A legendák szerint a Balatonban él, pedig a tó átlagosan csak 3 méter mély. Valószínűleg nagyon laposan fekszik.'],
+  ['Boszorkány', 'Magyar néphit', 'mystic', 'R', 'hood',
+   'A hiedelem szerint Luca-napon készített Luca-székkel lehet felismerni a boszorkányokat. Az első hivatalos barkácsmunka.'],
+  ['Ördög', 'Mesék gonosza', 'mystic', 'U', 'horned',
+   'A magyar mesékben az Ördögöt gyakran a szegény ember járja túl az eszén. A pokol legrosszabb üzletembere.']
+]);
+
+addPack('forest', [
+  ['Almas', 'Közép-Ázsia hegyei', 'earth', 'C', 'hairy',
+   'A neve mongolul egyszerűen „vadembert” jelent. A tudósok szerint ez a legpontosabb leírás.'],
+  ['Wolpertinger', 'Bajor erdők', 'forest', 'C', 'horned',
+   'Szarvas, szárnyas, agyaras bajor nyúl. Egyes kocsmákban kitömött példányai is megtekinthetők, így a vendégek tényleg látnak egyet.'],
+  ['Kodama', 'Japán erdőszellem', 'forest', 'C', 'hum',
+   'Japán fákban élő szellem. A legenda szerint a fa kivágása szerencsétlenséget hoz a favágóra, ezért inkább az alkalmazott kertész.'],
+  ['Orang Pendek', 'Szumátra erdei', 'forest', 'R', 'hairy',
+   'Szumátra erdeinek alacsony, kétlábú lénye. A neve maláj nyelven szó szerint „alacsony embert” jelent.'],
+  ['Mapinguari', 'Amazóniai legenda', 'forest', 'U', 'hairy',
+   'Az amazóniai legendák szőrös, büdös lénye, amelyet az ősi óriáslajhárral szoktak rokonítani. Egyes beszámolók szerint a hasán második szája is van.']
+]);
+
+addPack('ghost', [
+  ['Draugr', 'Északi sagák élő halottja', 'ghost', 'C', 'hood',
+   'Az északi sagák élő halottja, aki a sírhalmát őrzi. A kincsvadászok legrosszabb lakótársa.'],
+  ['Pontianak', 'Maláj legenda', 'ghost', 'R', 'ghost',
+   'Maláj legenda szerint szülés közben elhunyt nő szelleme, aki virágillatot hagy maga után. A parfümgyárak szerencsére nem őt kérik fel reklámarcnak.'],
+  ['Gashadokuro', 'Japán óriás csontváz', 'ghost', 'U', 'tall',
+   'Japán óriás csontváz, akit a legenda szerint az éhen halt emberek lelkei állítanak össze. A legnagyobb kollektív alkotás.'],
+  ['Vad Hajsza', 'Északi szellemvadászat', 'ghost', 'U', 'horned',
+   'Szellemlovasok csapata, amely vihar idején száguld az égen. Az északi mondák szerint, aki látja, jobb, ha hazamegy.'],
+  ['Ankou', 'Breton halálszolga', 'ghost', 'S', 'hood',
+   'A breton legenda szerint az év utolsó halottja viszi tovább a szolgálatot, szekérrel gyűjtve a lelkeket. Nincs szabadság.']
+]);
+
+addPack('urban', [
+  ['Aka Manto', 'Japán iskolai legenda', 'ghost', 'C', 'hood',
+   'A mosdóban megkérdezi, vörös vagy kék papírt szeretnél. Mindkét válasz rossz, ezért ajánlott zsebkendőt vinni.'],
+  ['Jinmenken', 'Japán városi legenda', 'earth', 'C', 'beast',
+   'Emberarcú kutya, aki éjjel az autópályán fut. A kutyafajták szakértői szerint nem gyakori fajta.'],
+  ['Hachishakusama', 'Japán internetes legenda', 'ghost', 'R', 'tall',
+   'Magas, női hangon „po-po-po” kiáltó óriás a japán internetes legendákból. A tanulság: ne kövess ismeretlen hangokat.'],
+  ['Kecskeember', 'Amerikai erdei legenda', 'forest', 'R', 'horned',
+   'Kecskefejű vagy kecskelábú alak, aki hidak alatt és erdőkben bukkan fel. A nyomkereső kutyák kerülik.'],
+  ['Zalgo', 'Internetes mém', 'anomaly', 'S', 'eye',
+   'Az internet káoszszörnye: a neve beírva a szöveg betűi szétesnek. Az egyetlen kriptid, akinek a betűtípusa is rémisztő.']
+]);
+
+/* ===== Új lények a meglévő csomagokba (2. rész) ===== */
+Object.assign(ORIG, {
+  'Griff':'Griffin', 'Egyszarvú':'Unicorn', 'Baziliszkusz':'Basilisk', 'Fáfnir':'Fafnir',
+  'Gabonakör':'Crop Circle', 'Rendlesham-erdő':'Rendlesham Forest Incident', 'Mandela-effektus':'Mandela Effect',
+  'Antikythera-szerkezet':'Antikythera Mechanism', 'Roswell-incidens':'Roswell Incident',
+  'Holdszörny':'Moon-Beast', 'Kígyóember':'Serpent Man'
+});
+
+addPack('sea', [
+  ['Kelpie', 'Skót vízi ló', 'water', 'C', 'beast',
+   'Skót vízi ló, amely a folyóparton vár egy utasra. Ha felszállsz, a hátához tapadsz, és a vízbe visz. A legrosszabb taxi.'],
+  ['Jenny Greenteeth', 'Angol folklór', 'water', 'C', 'hum',
+   'Hínáros, zöld fogú angol tavi boszorkány, aki a legenda szerint a gyerekeket húzza le a vízbe. Ez a legjobb érv a tó közelségi tilalmára.'],
+  ['Cadborosaurus', 'Cadboro-öböl, Kanada', 'water', 'R', 'serp',
+   'A kanadai Cadboro-öböl tengeri kígyója, becenevén Caddy. Egyesek szerint lófejű, mások szerint csak hosszú hínár.'],
+  ['Kongamato', 'Zambiai legenda', 'sky', 'R', 'bird',
+   'Bőrszárnyú, csőrös repülő lény, amelyet pteroszaurusszal rokonítanak. A neve szó szerint „a csónakok megtörője”.'],
+  ['Ningen', 'Japán internetes legenda', 'water', 'U', 'tall',
+   'Az Antarktisz vizeiben élő, hatalmas, emberszerű fehér lény japán internetes legendákból. A tudósok szerint nem létezik, de ez neki mindegy.']
+]);
+
+addPack('myth', [
+  ['Griff', 'Oroszlántest, sasfej', 'sky', 'C', 'bird',
+   'Oroszlántest, sasfej és szárny. A nemesi címerek kedvence, kincsek hűséges őrzője.'],
+  ['Egyszarvú', 'Középkori mesék', 'mystic', 'R', 'horned',
+   'A középkori mesék szerint a szűz lány ölében szelídül meg. Szarvától a mesék szerint a víz is megtisztul.'],
+  ['Baziliszkusz', 'A kígyók királya', 'earth', 'R', 'serp',
+   'A kígyók királya, akinek a tekintete öl. A legenda szerint a kakas kukorékolása végez vele, ezért érdemes baromfit tartani.'],
+  ['Garuda', 'Hindu és buddhista mítosz', 'sky', 'U', 'bird',
+   'Hatalmas madár a hindu és buddhista mítoszokból, Visnu hordozója. Indonézia és Thaiföld címerében is megjelenik.'],
+  ['Fáfnir', 'Völsunga-saga', 'earth', 'U', 'dragon',
+   'A Völsunga-saga sárkánya, aki ember volt, míg a kincs el nem vette az eszét. A legjobb figyelmeztetés az aranyláz ellen.']
+]);
+
+addPack('anomaly', [
+  ['Gabonakör', 'Rejtélyes alakzatok', 'anomaly', 'C', 'wisp',
+   'Gabonamezőkön megjelenő, szimmetrikus alakzatok. Az 1990-es évek elején két angol bevallotta, hogy deszkákkal és kötéllel csinálták.'],
+  ['Rendlesham-erdő', 'Anglia, 1980', 'anomaly', 'R', 'wisp',
+   '1980 karácsonya után egy angol erdőben katonák furcsa fényeket láttak. Az esetet gyakran az angol Roswellnek hívják.'],
+  ['Mandela-effektus', 'Közös hamis emlék', 'mystic', 'R', 'eye',
+   'Sokan emlékeznek olyasmire, ami sosem történt meg, például Nelson Mandela börtönben haláláról. Ez csak az emlékezet játéka, de remek lap.'],
+  ['Antikythera-szerkezet', 'Görög roncslelet', 'anomaly', 'U', 'eye',
+   'Egy kb. 2000 éves görög mechanikus szerkezet, amelyet hajóroncsban találtak. Az első analóg számítógép, kijelző nélkül.'],
+  ['Roswell-incidens', 'Új-Mexikó, 1947', 'anomaly', 'S', 'alien',
+   '1947-ben egy új-mexikói farmon lezuhant tárgyat találtak. A hadsereg szerint időjárási ballon volt, az emberek szerint nem.']
+]);
+
+addPack('cosmic', [
+  ['Gug', 'Az Álomvilág óriásai', 'earth', 'C', 'hairy',
+   'Az Álomvilág szőrös óriásai, akik föld alatti városokban élnek. Szájuk függőlegesen nyílik, ezért nehezen mondanak köszönést.', {id:'gug'}],
+  ['Holdszörny', 'Az Álomvilág rabszolgatartói', 'anomaly', 'R', 'blob',
+   'A Hold túlsó oldalán élő, szem nélküli, fehér, hájas lény, aki rabszolga-kereskedelemmel foglalkozik. A legrosszabb üzleti modell.', {id:'moon_beast'}],
+  ['Kígyóember', 'Az ősi hüllőnép', 'earth', 'R', 'tall',
+   'Egy ősi, hüllőszerű civilizáció tagja, aki emberi alakot is felvehet. A legjobb álcázó: akár a király tanácsadója is lehet.', {id:'serpent_man'}],
+  ['Tsathoggua', 'A lusta békaisten', 'earth', 'U', 'blob',
+   'Békaszerű, szőrös, lusta isten, aki a föld alatt alszik. A kozmikus horror legnagyobb kanapékirálya.', {id:'tsathoggua'}]
+]);
+
 /* ================= PROCEDURÁLIS ILLUSZTRÁCIÓK =================
    A kézzel rajzolt lények (CUSTOM_SVG) megmaradnak, az új lényeket
    archetípus + típus-paletta + a névből számolt véletlen alapján rajzoljuk. */
@@ -1138,7 +1231,11 @@ function eyes(x1, y1, x2, y2, rad, col){
 
 /* ---- háttér típusonként ---- */
 function artBg(type, r, P){
-  const moon = `<circle cx="${r() > .5 ? 80 : 20}" cy="17" r="${7 + r() * 3}" fill="#f2f6ff" opacity=".8"/>`;
+  const mx = r() > .5 ? 80 : 20, mr = 7 + r() * 3;
+  const moon = `<circle cx="${mx}" cy="17" r="${(mr * 3.4).toFixed(1)}" fill="url(#rlMoon)"/>`
+    + `<circle cx="${mx}" cy="17" r="${mr.toFixed(1)}" fill="#f2f6ff" opacity=".85"/>`
+    + `<circle cx="${(mx - mr * .3).toFixed(1)}" cy="${(17 - mr * .2).toFixed(1)}" r="${(mr * .28).toFixed(1)}" fill="#aab6d6" opacity=".35"/>`
+    + `<circle cx="${(mx + mr * .35).toFixed(1)}" cy="${(17 + mr * .35).toFixed(1)}" r="${(mr * .2).toFixed(1)}" fill="#aab6d6" opacity=".3"/>`;
   switch (type) {
     case 'forest':
       return moon
@@ -1289,35 +1386,113 @@ const ARCH = {
     <path d="M30 70 Q50 62 70 70" stroke="${c.A}" stroke-width=".7" fill="none" opacity=".4"/>`
 };
 
+
+/* ---- egyedi kiegészítők és arányok: hogy az azonos alapformájú lények is különbözzenek ---- */
+const HEAD = {hum:[50,38,13], hairy:[50,38,12.5], beast:[76,47,11], horned:[76,47,11], hood:[50,32,11], ghost:[50,38,14],
+  alien:[50,40,15], tall:[50,23,9], tree:[50,34,16], squid:[50,40,22], bird:[50,36,8.5], dragon:[66,34,10], serp:[66,35,9],
+  blob:[50,50,20], eye:[50,50,15]};
+const HAIRC = ['#0b0b14', '#d7d9e8', '#7b1f24', '#3a2a18'];
+const f1 = n => (+n).toFixed(1);
+const ACC = {
+  horns: (x,y,r,c) => `<path d="M${f1(x-r*.55)} ${f1(y-r*.75)} Q${f1(x-r*1.5)} ${f1(y-r*1.35)} ${f1(x-r*.95)} ${f1(y-r*2.0)} M${f1(x+r*.55)} ${f1(y-r*.75)} Q${f1(x+r*1.5)} ${f1(y-r*1.35)} ${f1(x+r*.95)} ${f1(y-r*2.0)}" stroke="${c.L}" stroke-width="${f1(r*.26)}" fill="none" stroke-linecap="round"/>`,
+  antlers: (x,y,r,c) => [-1,1].map(s => `<path d="M${f1(x+s*r*.45)} ${f1(y-r*.8)} L${f1(x+s*r*.9)} ${f1(y-r*1.65)} M${f1(x+s*r*.7)} ${f1(y-r*1.2)} L${f1(x+s*r*1.6)} ${f1(y-r*1.5)} M${f1(x+s*r*.9)} ${f1(y-r*1.65)} L${f1(x+s*r*.55)} ${f1(y-r*2.2)} M${f1(x+s*r*.9)} ${f1(y-r*1.65)} L${f1(x+s*r*1.5)} ${f1(y-r*2.1)}" stroke="${c.L}" stroke-width="${f1(r*.15)}" fill="none" stroke-linecap="round"/>`).join(''),
+  crown: (x,y,r) => `<polygon points="${f1(x-r*.8)},${f1(y-r*.85)} ${f1(x-r*.8)},${f1(y-r*1.55)} ${f1(x-r*.4)},${f1(y-r*1.15)} ${f1(x)},${f1(y-r*1.75)} ${f1(x+r*.4)},${f1(y-r*1.15)} ${f1(x+r*.8)},${f1(y-r*1.55)} ${f1(x+r*.8)},${f1(y-r*.85)}" fill="#e6b93a" stroke="#8a6a12" stroke-width=".5"/><circle cx="${f1(x)}" cy="${f1(y-r*1.05)}" r="${f1(r*.1)}" fill="#d8344a"/>`,
+  witchhat: (x,y,r,c) => `<polygon points="${f1(x-r*.8)},${f1(y-r*.9)} ${f1(x+r*.35)},${f1(y-r*2.25)} ${f1(x+r*.8)},${f1(y-r*.9)}" fill="#3a2370"/><ellipse cx="${f1(x)}" cy="${f1(y-r*.88)}" rx="${f1(r*1.55)}" ry="${f1(r*.26)}" fill="#3a2370"/><rect x="${f1(x-r*.78)}" y="${f1(y-r*1.2)}" width="${f1(r*1.56)}" height="${f1(r*.2)}" fill="${c.A}" opacity=".8"/>`,
+  wizardhat: (x,y,r,c) => `<polygon points="${f1(x-r*.85)},${f1(y-r*.85)} ${f1(x)},${f1(y-r*2.6)} ${f1(x+r*.85)},${f1(y-r*.85)}" fill="#33409a"/><ellipse cx="${f1(x)}" cy="${f1(y-r*.85)}" rx="${f1(r*1.25)}" ry="${f1(r*.22)}" fill="#33409a"/><circle cx="${f1(x-r*.15)}" cy="${f1(y-r*1.4)}" r="${f1(r*.1)}" fill="#fff"/><circle cx="${f1(x+r*.25)}" cy="${f1(y-r*1.95)}" r="${f1(r*.08)}" fill="#ffe27a"/>`,
+  fedora: (x,y,r) => `<ellipse cx="${f1(x)}" cy="${f1(y-r*.8)}" rx="${f1(r*1.5)}" ry="${f1(r*.28)}" fill="#14141c"/><path d="M${f1(x-r*.8)} ${f1(y-r*.85)} Q${f1(x-r*.8)} ${f1(y-r*1.8)} ${f1(x)} ${f1(y-r*1.7)} Q${f1(x+r*.8)} ${f1(y-r*1.8)} ${f1(x+r*.8)} ${f1(y-r*.85)}Z" fill="#14141c"/><rect x="${f1(x-r*.8)}" y="${f1(y-r*1.15)}" width="${f1(r*1.6)}" height="${f1(r*.2)}" fill="#3a3a4a"/>`,
+  cap: (x,y,r) => `<path d="M${f1(x-r*.95)} ${f1(y-r*.3)} Q${f1(x)} ${f1(y-r*1.8)} ${f1(x+r*.95)} ${f1(y-r*.3)}Z" fill="#2a3a5a"/><path d="M${f1(x+r*.5)} ${f1(y-r*.45)} L${f1(x+r*1.35)} ${f1(y-r*.4)} L${f1(x+r*.6)} ${f1(y-r*.2)}Z" fill="#1d2a44"/>`,
+  pointyhat: (x,y,r) => `<polygon points="${f1(x-r*.8)},${f1(y-r*.85)} ${f1(x+r*.3)},${f1(y-r*1.9)} ${f1(x+r*.8)},${f1(y-r*.85)}" fill="#b03a2e"/>`,
+  kerchief: (x,y,r) => `<path d="M${f1(x-r*1.05)} ${f1(y-r*.1)} Q${f1(x)} ${f1(y-r*1.75)} ${f1(x+r*1.05)} ${f1(y-r*.1)} Q${f1(x)} ${f1(y-r*.55)} ${f1(x-r*1.05)} ${f1(y-r*.1)}Z" fill="#a0262e"/><circle cx="${f1(x+r*1.0)}" cy="${f1(y-r*.05)}" r="${f1(r*.22)}" fill="#a0262e"/>`,
+  longhair: (x,y,r,c,hc) => `<path d="M${f1(x-r*.98)} ${f1(y-r*.1)} C${f1(x-r*1.5)} ${f1(y+r*1.6)} ${f1(x-r*1.2)} ${f1(y+r*2.8)} ${f1(x-r*.9)} ${f1(y+r*3.4)} L${f1(x-r*.5)} ${f1(y+r*1)}Z" fill="${hc}"/><path d="M${f1(x+r*.98)} ${f1(y-r*.1)} C${f1(x+r*1.5)} ${f1(y+r*1.6)} ${f1(x+r*1.2)} ${f1(y+r*2.8)} ${f1(x+r*.9)} ${f1(y+r*3.4)} L${f1(x+r*.5)} ${f1(y+r*1)}Z" fill="${hc}"/><path d="M${f1(x-r)} ${f1(y-r*.2)} Q${f1(x)} ${f1(y-r*1.45)} ${f1(x+r)} ${f1(y-r*.2)} Q${f1(x)} ${f1(y-r*.75)} ${f1(x-r)} ${f1(y-r*.2)}Z" fill="${hc}"/>`,
+  thirdeye: (x,y,r,c) => `<ellipse cx="${f1(x)}" cy="${f1(y-r*.5)}" rx="${f1(r*.32)}" ry="${f1(r*.2)}" fill="${c.E}" opacity=".3"/><ellipse cx="${f1(x)}" cy="${f1(y-r*.5)}" rx="${f1(r*.2)}" ry="${f1(r*.12)}" fill="${c.E}"/>`,
+  extraeyes: (x,y,r,c) => [[-.62,-.4],[.62,-.4],[-.85,.1],[.85,.1]].map(([a,b]) => `<circle cx="${f1(x+a*r)}" cy="${f1(y+b*r)}" r="${f1(r*.13)}" fill="${c.E}"/>`).join(''),
+  fangs: (x,y,r) => `<polygon points="${f1(x-r*.4)},${f1(y+r*.42)} ${f1(x-r*.16)},${f1(y+r*.42)} ${f1(x-r*.28)},${f1(y+r*.95)}" fill="#fff"/><polygon points="${f1(x+r*.16)},${f1(y+r*.42)} ${f1(x+r*.4)},${f1(y+r*.42)} ${f1(x+r*.28)},${f1(y+r*.95)}" fill="#fff"/>`,
+  halo: (x,y,r) => `<ellipse cx="${f1(x)}" cy="${f1(y-r*1.5)}" rx="${f1(r*.95)}" ry="${f1(r*.26)}" fill="none" stroke="#ffe27a" stroke-width="${f1(r*.14)}" opacity=".9"/>`,
+  feathers: (x,y,r) => [[-50,'#d8344a'],[-25,'#f2f2f2'],[0,'#3aa66a'],[25,'#f2f2f2'],[50,'#d8344a']].map(([a,col]) => { const rad = (a-90)*Math.PI/180; return `<line x1="${f1(x)}" y1="${f1(y-r*.85)}" x2="${f1(x+Math.cos(rad)*r*1.6)}" y2="${f1(y-r*.85+Math.sin(rad)*r*1.6)}" stroke="${col}" stroke-width="${f1(r*.22)}" stroke-linecap="round"/>`; }).join('') + `<rect x="${f1(x-r*.95)}" y="${f1(y-r*1.0)}" width="${f1(r*1.9)}" height="${f1(r*.22)}" fill="#8a5a2a"/>`,
+  scythe: () => `<path d="M85 14 L85 93" stroke="#6b5636" stroke-width="1.8" stroke-linecap="round"/><path d="M85 14 Q62 8 58 30 Q70 20 85 22Z" fill="#cfd6e6"/>`,
+  bunnyears: (x,y,r,c) => [-1,1].map(s => `<ellipse cx="${f1(x+s*r*.55)}" cy="${f1(y-r*1.6)}" rx="${f1(r*.3)}" ry="${f1(r*.95)}" fill="${c.B2}" transform="rotate(${s*8} ${f1(x+s*r*.55)} ${f1(y-r*.8)})"/><ellipse cx="${f1(x+s*r*.55)}" cy="${f1(y-r*1.6)}" rx="${f1(r*.13)}" ry="${f1(r*.65)}" fill="#c78a9a" opacity=".7" transform="rotate(${s*8} ${f1(x+s*r*.55)} ${f1(y-r*.8)})"/>`).join(''),
+  clown: (x,y,r) => `<circle cx="${f1(x-r*1.05)}" cy="${f1(y-r*.1)}" r="${f1(r*.5)}" fill="#e8541c"/><circle cx="${f1(x+r*1.05)}" cy="${f1(y-r*.1)}" r="${f1(r*.5)}" fill="#e8541c"/><circle cx="${f1(x)}" cy="${f1(y+r*.12)}" r="${f1(r*.2)}" fill="#d8142a"/><path d="M${f1(x-r*.65)} ${f1(y+r*.4)} Q${f1(x)} ${f1(y+r*1.15)} ${f1(x+r*.65)} ${f1(y+r*.4)}" stroke="#fff" stroke-width="${f1(r*.16)}" fill="none" stroke-linecap="round"/>`,
+  dish: (x,y,r) => `<ellipse cx="${f1(x)}" cy="${f1(y-r*.98)}" rx="${f1(r*.72)}" ry="${f1(r*.2)}" fill="#7fd0c8" stroke="#2a7a74" stroke-width=".5"/>`,
+  snakes: (x,y,r) => [-1.1,-.55,0,.55,1.1].map((a,i) => `<path d="M${f1(x+a*r*.7)} ${f1(y-r*.8)} q${f1(a*r*.5)} ${f1(-r*.7)} ${f1(a*r*.2)} ${f1(-r*1.1)} t${f1(a*r*.3)} ${f1(-r*.6)}" stroke="${i%2 ? '#6bd06b' : '#3fa04a'}" stroke-width="${f1(r*.16)}" fill="none" stroke-linecap="round"/>`).join(''),
+  rune: (x,y,r,c) => `<path d="M${f1(x-r*.2)} ${f1(y-r*.72)} l${f1(r*.4)} 0 M${f1(x)} ${f1(y-r*.72)} v${f1(r*.3)}" stroke="${c.E}" stroke-width="${f1(r*.09)}" fill="none" stroke-linecap="round"/>`,
+  tails: (x,y,r,c) => `<path d="M20 58 Q4 44 10 26 M20 58 Q0 56 2 42 M20 58 Q6 72 0 64" stroke="${c.B}" stroke-width="4" fill="none" stroke-linecap="round"/>`,
+  crest: (x,y,r,c) => `<polygon points="${f1(x-r*.7)},${f1(y-r*.8)} ${f1(x-r*.5)},${f1(y-r*1.8)} ${f1(x-r*.1)},${f1(y-r*1.1)} ${f1(x+r*.15)},${f1(y-r*2.2)} ${f1(x+r*.4)},${f1(y-r*1.1)} ${f1(x+r*.75)},${f1(y-r*1.65)} ${f1(x+r*.7)},${f1(y-r*.8)}" fill="${c.A}" opacity=".9"/>`,
+  helmet: (x,y,r) => `<path d="M${f1(x-r*1.0)} ${f1(y-r*.1)} Q${f1(x-r*1.0)} ${f1(y-r*1.7)} ${f1(x)} ${f1(y-r*1.7)} Q${f1(x+r*1.0)} ${f1(y-r*1.7)} ${f1(x+r*1.0)} ${f1(y-r*.1)}Z" fill="#6b7280"/><rect x="${f1(x-r*.1)}" y="${f1(y-r*1.0)}" width="${f1(r*.2)}" height="${f1(r*.9)}" fill="#4b5260"/>`
+};
+const ACC_MAP = {
+  mumus:['fangs'], taltos:['feathers'], garaboncias:['wizardhat'], taltos_paripa:['thirdeye'], vasorru_baba:['witchhat'],
+  tunder_ilona:['halo','longhair'], csodaszarvas:['antlers'], turul:['crown'], yeti:['fangs'], hodag:['fangs'], jackalope:['antlers'],
+  dogman:['fangs'], wendigo:['antlers','fangs'], wampus_cat:['thirdeye'], feher_holgy:['longhair'], fantom_stoppos:['cap'],
+  megszallt_baba:['longhair'], banshee:['longhair'], dybbuk:['fangs'], fekete_kutya:['extraeyes'], veres_maria:['longhair'],
+  yurei:['longhair'], kaszas:['scythe'], csatornakrokodil:['fangs'], nyuszi_ember:['bunnyears'], gonosz_bohoc:['clown'],
+  kuchisake_onna:['longhair'], porgorugos_jack:['horns'], teke_teke:['longhair'], rake:['fangs'], la_llorona:['longhair'],
+  kalapos_arnyekember:['fedora'], kappa:['dish'], selkie:['longhair'], sello:['longhair'], harpia:['longhair'],
+  troll:['fangs'], kobold:['pointyhat'], kentaur:['longhair'], minotaurusz:['fangs'], oni:['fangs','thirdeye'], verfarkas:['fangs'],
+  baba_jaga:['kerchief'], szfinx:['crown'], meduza:['snakes'], golem:['rune'], kitsune:['tails'], fonix:['crest'],
+  kerberosz:['extraeyes'], fenrir:['fangs'], idoutazo_turista:['cap'], fekete_ruhas_ferfiak:['fedora'], woolpit_zold_gyerekei:['longhair'],
+  deep_one:['extraeyes'], ghoul:['fangs'], night_gaunt:['horns'], yith:['extraeyes'], nyarlathotep:['crown'], hazi_mano:['cap'],
+  boszorkany:['witchhat'], ordog:['fangs'], mapinguari:['thirdeye'], draugr:['helmet'], pontianak:['longhair'], gashadokuro:['fangs'],
+  vad_hajsza:['antlers'], ankou:['fedora'], aka_manto:['fangs'], hachishakusama:['fedora'], kecskeember:['fangs'], kelpie:['longhair'],
+  jenny_greenteeth:['longhair'], kongamato:['fangs'], baziliszkusz:['crown'], garuda:['crown']
+};
+const EYEALT = ['#ff4a4a', '#9bff5a', '#ffd34a', '#8fe8ff', '#ff8cf0'];
+function variation(def, c){
+  const v = mulberry(hash(def.id + '#v'));
+  const sx = (0.88 + v() * 0.24).toFixed(3), sy = (0.93 + v() * 0.14).toFixed(3), rot = ((v() - .5) * 5).toFixed(1);
+  const alt = v(), pick = v(), hair0 = HAIRC[Math.floor(v() * HAIRC.length)];
+  const hair = def.art === 'ghost' ? '#2b3678' : hair0;
+  if (alt < .38 && def.type !== 'ghost') c.E = EYEALT[Math.floor(pick * EYEALT.length)];
+  const tr = `translate(50 95) rotate(${rot}) scale(${sx} ${sy}) translate(-50 -95)`;
+  const h = HEAD[def.art], list = ACC_MAP[def.id] || [];
+  const extra = h ? list.map(k => ACC[k] ? ACC[k](h[0], h[1], h[2], c, hair) : '').join('') : '';
+  return {tr, extra};
+}
+
 const ART_CACHE = {};
 function artSVG(def){
-  if (CUSTOM_SVG[def.id]) return CUSTOM_SVG[def.id];
+  if (CUSTOM_SVG[def.id]) {
+    if (!ART_CACHE[def.id]) ART_CACHE[def.id] = CUSTOM_SVG[def.id].replace('</svg>',
+      '<rect x="0" y="48" width="100" height="52" fill="url(#rlMist)"/><rect width="100" height="100" fill="url(#rlTop)"/>'
+      + '<rect width="100" height="100" fill="url(#rlVig)"/><rect width="100" height="100" filter="url(#rlGrain)" opacity=".2" style="mix-blend-mode:overlay"/></svg>');
+    return ART_CACHE[def.id];
+  }
   if (ART_CACHE[def.id]) return ART_CACHE[def.id];
   const r = mulberry(hash(def.id));
   const P = PAL[def.type] || PAL.mystic;
   const hh = Math.round(P.h + (r() - .5) * 36);
   const c = {
-    B:  `hsl(${hh},${28 + Math.round(r() * 12)}%,${13 + Math.round(r() * 6)}%)`,
-    B2: `hsl(${hh},${30 + Math.round(r() * 10)}%,${24 + Math.round(r() * 6)}%)`,
+    B:  `hsl(${hh},${30 + Math.round(r() * 12)}%,${19 + Math.round(r() * 7)}%)`,
+    B2: `hsl(${hh},${32 + Math.round(r() * 10)}%,${30 + Math.round(r() * 7)}%)`,
     L:  `hsl(${hh},36%,72%)`,
     E:  P.eye, A: P.acc
   };
   const fn = ARCH[def.art] || ARCH.hum;
+  const V = variation(def, c);
   const flip = (def.art !== 'tall' && def.art !== 'tree' && def.art !== 'hood' && r() > .5) ? ' transform="translate(100 0) scale(-1 1)"' : '';
+  const lit = def.art !== 'wisp';
+  const GROUND = {hum:20, hairy:25, beast:30, horned:30, hood:25, tree:24, alien:16, tall:14, blob:30};
+  const shadow = GROUND[def.art]
+    ? `<ellipse cx="50" cy="93" rx="${GROUND[def.art]}" ry="3.4" fill="#000" opacity=".55" filter="url(#rlBlur)"/>` : '';
   const svg = `<svg viewBox="0 0 100 100" preserveAspectRatio="xMidYMid slice">`
-    + artBg(def.type, r, P) + `<g${flip}>` + fn(c, r) + `</g>` + artFg(def.type) + `</svg>`;
+    + `<g filter="url(#rlSoft)">` + artBg(def.type, r, P) + `</g>`
+    + `<rect x="0" y="48" width="100" height="52" fill="url(#rlMist)"/>`
+    + shadow
+    + `<g${lit ? ' filter="url(#rlBody)"' : ''} style="color:${P.acc}"><g${flip}><g transform="translate(50 58) scale(.76) translate(-50 -58)"><g transform="${V.tr}">` + fn(c, r) + V.extra + `</g></g></g></g>`
+    + artFg(def.type)
+    + `<rect width="100" height="100" fill="url(#rlTop)"/>`
+    + `<rect width="100" height="100" fill="url(#rlVig)"/>`
+    + `<rect width="100" height="100" filter="url(#rlGrain)" opacity=".2" style="mix-blend-mode:overlay"/></svg>`;
   return (ART_CACHE[def.id] = svg);
 }
 
 /* ================= ADATBÁZIS FELDOLGOZÁS ================= */
+const packIdx = c => PACKS.findIndex(p => p.id === c.pack);
+DB.sort((a, b) => packIdx(a) - packIdx(b));   // album: csomagonként (a sorrend csomagon belül marad)
 const CARDS = DB;
 const CARD_BY_ID = Object.fromEntries(CARDS.map(c => [c.id, c]));
-CARDS.forEach((c, i) => {
-  c.no = i + 1;                                   // album sorszám
-  if (c.evolvesTo && CARD_BY_ID[c.evolvesTo]) CARD_BY_ID[c.evolvesTo].from = c.id;
-});
+CARDS.forEach((c, i) => { c.no = i + 1; });      // album sorszám
 const POOL = {};                                  // csomag → húzható kártyák
-PACKS.forEach(p => { POOL[p.id] = CARDS.filter(c => c.pack === p.id && !c.evoOnly); });
+PACKS.forEach(p => { POOL[p.id] = CARDS.filter(c => c.pack === p.id); });
 
 /* ================= ÁLLAPOT ================= */
 // col[id] = { n: példányok száma (= szint), seen: már kinyitva }
@@ -1343,25 +1518,25 @@ function getRps(){
 }
 /* ===== duplikátumok eladása ===== */
 const sellPrice = def => { const pk = PACK_BY_ID[def.pack]; return Math.max(1, Math.round(pk.price / pk.count * SELL_MULT[def.rarity])); };
-const keepCount = def => def.evolvesTo ? EVO_COST : 1;       // a tömeges eladás megtartja az evolúcióhoz kellő lapokat
 function sellAllValue(){
   let value = 0, count = 0;
   for (const id in state.col) {
     const d = CARD_BY_ID[id], e = state.col[id];
     if (!d || !e) continue;
-    const x = e.n - keepCount(d);
+    const x = e.n - 1;                      // mindegyikből 1 példányt megtartunk
     if (x > 0) { value += x * sellPrice(d); count += x; }
   }
   return { value, count };
 }
-function artHTML(def){
-  const url = IMAGE_MAP[def.id] || (IMG_DIR ? IMG_DIR + def.id + '.jpg' : '');
-  return artSVG(def) + (url ? `<img class="realImg" src="${url}" alt="" loading="lazy" onerror="this.remove()">` : '');
+function imgInfo(def){
+  const v = IMAGE_MAP[def.id];
+  if (v) return typeof v === 'string' ? { src: v } : v;
+  return IMG_DIR ? { src: IMG_DIR + def.id + '.jpg' } : null;
 }
-const canEvolve = id => {
-  const d = CARD_BY_ID[id], e = state.col[id];
-  return !!(d && d.evolvesTo && e && e.n >= EVO_COST);
-};
+function artHTML(def){
+  const im = imgInfo(def);
+  return artSVG(def) + (im && im.src ? `<img class="realImg" src="${im.src}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">` : '');
+}
 const isSeen = id => !!(state.col[id] && state.col[id].seen);
 const countSeen = list => list.reduce((a, c) => a + (isSeen(c.id) ? 1 : 0), 0);
 
@@ -1380,8 +1555,8 @@ function normalizeCol(col){
     const v = col[id];
     if (typeof v === 'number') out[id] = { n: Math.max(0, v | 0), seen: v > 0 };
     else if (v && typeof v === 'object') {
-      const n = Math.max(0, v.n | 0);
-      out[id] = { n, seen: !!v.seen || n > 0 };
+      const n = Math.max(0, v.n | 0), seen = !!v.seen || n > 0;
+      out[id] = { n: seen ? Math.max(1, n) : n, seen };     // régi mentés: az egykor evolválódott lap is megmarad
     }
   }
   return out;
@@ -1415,12 +1590,8 @@ function load(){
 const nameSize = s => s.length > 22 ? 11 : s.length > 19 ? 12 : s.length > 16 ? 13 : 14;
 function cardHTML(def, n, locked){
   const r = RARITY[def.rarity], t = TYPES[def.type], pk = PACK_BY_ID[def.pack];
-  const evolved = !!def.from;
-  const stageTxt = evolved ? 'STAGE 1' : 'BASIC';
   if (locked) {
-    let hint;
-    if (def.evoOnly) hint = `Csak evolúcióval szerezhető: ${CARD_BY_ID[def.from] ? CARD_BY_ID[def.from].name : '?'} ×${EVO_COST}.`;
-    else hint = `${pk.icon} ${pk.name} csomagból húzható. Esély: ${chanceOf(def).toLocaleString('hu-HU', {maximumFractionDigits:1})}%`;
+    const hint = `${pk.icon} ${pk.name} csomagból húzható. Esély: ${chanceOf(def).toLocaleString('hu-HU', {maximumFractionDigits:1})}%`;
     return `<div class="card locked ${r.cls} t-${def.type}">
       <div class="inner">
         <div class="c-head"><div class="c-name">???</div><div class="c-sub">Ismeretlen kriptid</div></div>
@@ -1433,7 +1604,7 @@ function cardHTML(def, n, locked){
   return `<div class="card ${r.cls} t-${def.type}" data-id="${def.id}">
     <div class="inner">
       <div class="c-head"><div class="c-name" style="font-size:${nameSize(def.orig)}px">${def.orig}</div><div class="c-sub">${def.name !== def.orig ? def.name : def.sub}</div></div>
-      <div class="c-art"><span class="stageTag ${evolved ? 's1' : ''}">${stageTxt}</span>${artHTML(def)}</div>
+      <div class="c-art">${artHTML(def)}</div>
       <div class="c-meta"><span class="chip type">${t.icon} ${t.label}</span><span class="chip rar ${def.rarity}">${r.label}</span></div>
       <div class="c-fun"><b>FUNFACT</b>${def.fact}</div>
       <div class="c-foot"><span class="lvl">×${n}</span><span class="rps">+${fmtRps(n > 0 ? def.rps : 0)} RP/s</span></div>
@@ -1467,18 +1638,14 @@ function slotHTML(def){
   const e = state.col[def.id];
   const seen = !!(e && e.seen);
   const n = e ? e.n : 0;
-  const evolved = seen && n === 0;
   const pk = PACK_BY_ID[def.pack];
-  const evoBtn = canEvolve(def.id) ? `<button class="evoBtn" type="button" data-evolve="${def.id}">⚡ EVOLVE</button>` : '';
   return `<div class="slot" data-id="${def.id}" data-seen="${seen ? 1 : 0}">
     <div class="slotNum">#${String(def.no).padStart(3, '0')} · ${pk.icon}</div>
-    <div class="pocket ${seen ? 'owned' : ''} ${evolved ? 'evolved' : ''}">
+    <div class="pocket ${seen ? 'owned' : ''}">
       ${cardHTML(def, n, !seen)}
       ${seen ? `<span class="copies" title="Példányok">×${n}</span>` : ''}
-      ${evolved ? '<span class="ribbon">EVOLVÁLVA</span>' : ''}
     </div>
     <div class="slotCap">Kinyitva <b>${seen ? 1 : 0}/1</b>${n > 1 ? ` • <span class="dupCap">♻ ${n - 1} dupl.</span>` : ''}</div>
-    ${evoBtn}
   </div>`;
 }
 function pageHTML(list, p, per){
@@ -1682,6 +1849,13 @@ function showReveal(){
   void fl.offsetWidth;
   fl.style.transition = '';
   $('frontFace').innerHTML = cardHTML(def, cur.level, false);
+  // témás hátlap: a csomag színei, ikonja, neve és mintázata
+  const bf = $('backFace'), pat = PACK_PAT[pk.id] || [pk.icon];
+  bf.style.setProperty('--pc1', pk.c1);
+  bf.style.setProperty('--pc2', pk.c2);
+  $('backIcon').textContent = pk.icon;
+  $('backCap').textContent = pk.name;
+  $('backPat').textContent = Array.from({length:70}, (_, i) => pat[i % pat.length]).join(' ');
   fl.classList.add('shake');
   $('resultText').textContent = '';
   $('resultSub').textContent = '';
@@ -1717,7 +1891,6 @@ function flipCard(){
     rt.textContent = cur.wasNew ? '✨ ÚJ KÁRTYA!' : `♻ DUPLIKÁTUM  •  ×${cur.level} példány`;
     const bits = [];
     if (!cur.wasNew) bits.push(`Eladható: +${fmt(sellPrice(def))} RP`);
-    if (def.evolvesTo) bits.push(cur.level >= EVO_COST ? '⚡ Az evolúció elérhető az albumban!' : `Evolúcióhoz: ${cur.level} / ${EVO_COST} példány`);
     $('resultSub').textContent = bits.join('  •  ');
     $('nextBtn').disabled = false;
   }, 1000);
@@ -1747,8 +1920,7 @@ function showSummary(){
   const rt = $('resultText');
   rt.style.color = COLORS[best];
   rt.textContent = `✨ ${nn} új kártya  •  ♻ ${nu} duplikátum`;
-  const evo = [...new Set(cards.map(c => c.def.id))].filter(canEvolve).map(id => CARD_BY_ID[id].name);
-  $('resultSub').textContent = evo.length ? '⚡ Evolúció elérhető: ' + evo.join(', ') : '';
+  $('resultSub').textContent = '';
   $('skipBtn').style.display = 'none';
   $('nextBtn').style.display = 'none';
   $('closeBtn').style.display = '';
@@ -1781,7 +1953,7 @@ function sellAll(){
   if (!sa.count) { toast('Nincs eladható duplikátum.'); return; }
   for (const id in state.col) {
     const d = CARD_BY_ID[id], e = state.col[id];
-    if (d && e && e.n > keepCount(d)) e.n = keepCount(d);
+    if (d && e && e.n > 1) e.n = 1;
   }
   state.rp += sa.value;
   toast(`💰 ${sa.count} duplikátum eladva: +${fmt(sa.value)} RP`);
@@ -1802,73 +1974,12 @@ function sellOne(id){
   openModal(id);
 }
 
-/* ================= EVOLÚCIÓ ================= */
-let evoTimers = [], evoTarget = null;
-function evolve(id){
-  if (busy || !canEvolve(id)) return;
-  busy = true;
-  const from = CARD_BY_ID[id], to = CARD_BY_ID[from.evolvesTo];
-  const before = getRps();
-  state.col[id].n -= EVO_COST;
-  const te = state.col[to.id] || (state.col[to.id] = { n:0, seen:false });
-  te.n += 1; te.seen = true;
-  const after = getRps();
-  evoTarget = to.id;
-  save();
-  updateUI();
-  runEvolution(from, to, before, after, te.n);
-}
-
-function runEvolution(from, to, before, after, toLevel){
-  const ov = $('evoOv');
-  evoTimers.forEach(clearTimeout); evoTimers = [];
-  ov.className = 'ov show';
-  $('evoTitle').textContent = `Mi történik? ${from.name} evolválódik…`;
-  $('evoOld').innerHTML = cardHTML(from, EVO_COST, false);
-  $('evoOld').className = 'evoCard pulse';
-  $('evoNew').innerHTML = cardHTML(to, toLevel, false);
-  $('evoNew').className = 'evoCard hidden';
-  $('evoFlash').classList.remove('go');
-  $('evoResult').textContent = '';
-  $('evoResult').style.color = '';
-  $('evoSub').textContent = '';
-  $('evoClose').disabled = true;
-  const T = (fn, ms) => evoTimers.push(setTimeout(fn, ms));
-  T(() => $('evoFlash').classList.add('go'), 1900);
-  T(() => {
-    $('evoOld').className = 'evoCard hidden';
-    $('evoNew').className = 'evoCard appear';
-    ov.className = 'ov show revealed rar-' + to.rarity;
-    $('evoTitle').textContent = 'Az evolúció sikerült!';
-  }, 2400);
-  T(() => {
-    $('evoResult').style.color = '#ffe27a';
-    $('evoResult').textContent = `${from.name} → ${to.name}!`;
-    $('evoSub').textContent = `Termelés: ${fmtRps(before)} → ${fmtRps(after)} RP/s`;
-    $('evoClose').disabled = false;
-    renderBinder();
-    renderShop();
-    updateUI();
-  }, 3600);
-}
-
-function closeEvo(){
-  if ($('evoClose').disabled) return;
-  $('evoOv').className = 'ov';
-  busy = false;
-  renderBinder({ flashIds: evoTarget ? [evoTarget] : [] });
-  updateUI();
-  save();
-}
-
 /* ================= MODAL (kártya részletek) ================= */
 function openModal(id){
   const def = CARD_BY_ID[id], e = state.col[id];
   if (!def || !e || !e.seen) return;
   modalId = id;
   const n = e.n, r = RARITY[def.rarity], t = TYPES[def.type], pk = PACK_BY_ID[def.pack];
-  const from = def.from ? CARD_BY_ID[def.from] : null;
-  const to = def.evolvesTo ? CARD_BY_ID[def.evolvesTo] : null;
 
   $('mbox').className = 'mbox rar-' + def.rarity;
   $('mCardWrap').className = 'mcardWrap ' + def.rarity;
@@ -1876,29 +1987,9 @@ function openModal(id){
   $('mCard').style.setProperty('--rx', '0deg');
   $('mCard').style.setProperty('--ry', '0deg');
 
-  const node = (d, cur) => `<div class="node ${cur ? 'cur' : ''}">${d.name}<small>${d.from ? 'STAGE 1' : 'BASIC'} • +${fmtRps(d.rps)} RP/s</small></div>`;
-  let evo;
-  if (to) {
-    const pips = Array.from({length:EVO_COST}, (_, i) => `<i class="pip ${i < Math.min(n, EVO_COST) ? 'on' : ''}"></i>`).join('');
-    const ok = n >= EVO_COST;
-    evo = `<div class="mSec"><h4>Evolúció</h4>
-      <div class="chain">${node(def, true)}<span class="arrowE">➜</span>${node(to, false)}</div>
-      <div class="pips">${pips}<span>${n} / ${EVO_COST} példány</span></div>
-      <button class="evoBtn big" type="button" data-m-evolve ${ok ? '' : 'disabled'}>⚡ EVOLVE</button>
-      ${ok ? '' : `<div class="mHint">Még ${EVO_COST - n} példány kell az evolúcióhoz.</div>`}
-      ${n === 0 ? '<div class="mHint">Ez a lény már evolválódott – a példányai felhasználásra kerültek.</div>' : ''}
-    </div>`;
-  } else if (from) {
-    evo = `<div class="mSec"><h4>Evolúció</h4>
-      <div class="chain">${node(from, false)}<span class="arrowE">➜</span>${node(def, true)}</div>
-      <div class="mHint">✔ Végső forma – evolúcióval jött létre (${EVO_COST} ${from.name} egyesítéséből).</div></div>`;
-  } else {
-    evo = `<div class="mSec"><h4>Evolúció</h4><div class="mHint">Ennek a lénynek nincs ismert evolúciója.</div></div>`;
-  }
-
   $('mInfo').innerHTML = `
     <h2>${def.orig}</h2>
-    <div class="mSub">${def.name !== def.orig ? 'Magyarul: <b style="color:#fff">' + def.name + '</b> • ' : ''}${def.sub} • ${def.from ? 'Stage 1' : 'Basic'}</div>
+    <div class="mSub">${def.name !== def.orig ? 'Magyarul: <b style="color:#fff">' + def.name + '</b> • ' : ''}${def.sub}</div>
     <div class="mChips">
       <span class="chip type" style="color:#fff">${t.icon} ${t.label}</span>
       <span class="chip rar ${def.rarity}">${r.label}</span>
@@ -1910,9 +2001,18 @@ function openModal(id){
     </div>
     ${n > 1 ? `<div class="mSec sellSec"><h4>Duplikátum</h4>
       <div class="mHint" style="margin:0 0 8px">${n - 1} felesleges példányod van. Eladási ár: <b>${fmt(sellPrice(def))} RP</b> / db.</div>
-      <button class="sellBtnS" type="button" data-m-sell>💰 Egy eladása (+${fmt(sellPrice(def))} RP)</button></div>` : ''}
-    ${evo}`;
+      <button class="sellBtnS" type="button" data-m-sell>💰 Egy eladása (+${fmt(sellPrice(def))} RP)</button></div>` : ''}`;
   $('mFact').innerHTML = `<div class="fl">📖 FUNFACT</div><p>${def.fact}</p>`;
+  const im = imgInfo(def);
+  const realImg = $('mCard').querySelector('.realImg');
+  if (im && realImg && (im.credit || im.link)) {
+    const cr = document.createElement('div');
+    cr.className = 'imgCredit';
+    cr.innerHTML = '📷 Kép: ' + (im.credit || 'Wikimedia Commons') + (im.license ? ' • ' + im.license : '')
+      + (im.link ? ` • <a href="${im.link}" target="_blank" rel="noopener noreferrer">forrás</a>` : '');
+    $('mFact').appendChild(cr);
+    realImg.addEventListener('error', () => cr.remove());   // ha a kép nem töltődik be, a forrásjelzés sem kell
+  }
   $('modal').classList.add('show');
 }
 function closeModal(){ $('modal').classList.remove('show'); modalId = null; }
@@ -1928,7 +2028,6 @@ $('skipBtn').addEventListener('click', showSummary);
 $('closeBtn').addEventListener('click', closeOverlay);
 $('sellBtn').addEventListener('click', sellAll);
 $('sellAllBtn').addEventListener('click', sellAll);
-$('evoClose').addEventListener('click', closeEvo);
 
 $('prevPg').addEventListener('click', () => goPage(-1));
 $('nextPg').addEventListener('click', () => goPage(1));
@@ -1944,27 +2043,20 @@ $('filters').addEventListener('click', e => {
   if (e.target.closest('[data-owned]')) { ownedOnly = !ownedOnly; binderPage = 0; renderBinder(); }
 });
 $('binder').addEventListener('click', e => {
-  const evoBtn = e.target.closest('[data-evolve]');
-  if (evoBtn) { evolve(evoBtn.dataset.evolve); return; }
   const slot = e.target.closest('.slot[data-id]');
   if (!slot) return;
   const id = slot.dataset.id;
   if (slot.dataset.seen === '1') openModal(id);
   else {
     const d = CARD_BY_ID[id], pk = PACK_BY_ID[d.pack];
-    toast(d.evoOnly ? 'Ezt a lényt evolúcióval szerezheted meg.' : `Ez a kártya még rejtély – keresd a(z) ${pk.icon} ${pk.name} csomagban!`);
+    toast(`Ez a kártya még rejtély – keresd a(z) ${pk.icon} ${pk.name} csomagban!`);
   }
 });
 
 $('mClose').addEventListener('click', closeModal);
 $('modal').addEventListener('click', e => { if (e.target === $('modal')) closeModal(); });
 $('mInfo').addEventListener('click', e => {
-  if (e.target.closest('[data-m-sell]')) { sellOne(modalId); return; }
-  if (e.target.closest('[data-m-evolve]')) {
-    const id = modalId;
-    closeModal();
-    if (id) evolve(id);
-  }
+  if (e.target.closest('[data-m-sell]')) sellOne(modalId);
 });
 const mWrap = $('mCardWrap');
 mWrap.addEventListener('mousemove', e => {
@@ -1984,10 +2076,6 @@ document.addEventListener('keydown', e => {
     if (pend.phase === 'sum') { if (e.key === 'Escape' || e.key === 'Enter') closeOverlay(); }
     else if (e.key === 'Enter') { flipped ? nextCard() : flipCard(); }
     else if (e.key === 'Escape') showSummary();
-    return;
-  }
-  if ($('evoOv').classList.contains('show')) {
-    if (e.key === 'Escape' || e.key === 'Enter') closeEvo();
     return;
   }
   if (e.key === 'ArrowLeft') goPage(-1);
